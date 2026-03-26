@@ -1,0 +1,161 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+/* Background */
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(270deg, #ff4d4d, #ff9999, #ff1a1a);
+    background-size: 600% 600%;
+    animation: gradientMove 10s ease infinite;
+    overflow:hidden;
+}
+
+@keyframes gradientMove {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Dark Mode */
+.dark{
+    background:#111 !important;
+}
+
+/* Particles */
+.particle{
+    position:absolute;
+    width:8px;
+    height:8px;
+    background:white;
+    border-radius:50%;
+    opacity:0.7;
+    animation: move 10s linear infinite;
+}
+
+@keyframes move{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+
+/* Form */
+.form-box{
+    width:400px;
+    padding:25px;
+    border-radius:15px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    box-shadow:0 8px 30px rgba(0,0,0,0.3);
+    z-index:1;
+}
+
+h2{
+    text-align:center;
+    color:white;
+    margin-bottom:15px;
+}
+
+/* Floating Label */
+.input-group{
+    position:relative;
+    margin:15px 0;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    outline:none;
+}
+
+/* Label */
+.input-group label{
+    position:absolute;
+    left:12px;
+    top:12px;
+    color:#555;
+    font-size:14px;
+    transition:0.3s;
+    pointer-events:none;
+}
+
+/* Floating Effect */
+.input-group input:focus + label,
+.input-group input:valid + label{
+    top:-8px;
+    left:10px;
+    font-size:12px;
+    color:#c40000;
+    background:white;
+    padding:0 5px;
+    border-radius:5px;
+}
+
+/* Select */
+select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:12px;
+    background:#c40000;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff1a1a;
+}
+
+/* Toggle */
+.toggle{
+    position:absolute;
+    top:20px;
+    right:20px;
+    background:black;
+    color:white;
+    padding:8px 12px;
+    border-radius:20px;
+    cursor:pointer;
+    z-index:2;
+}
+
+/* Popup */
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.popup.active{
+    transform:translate(-50%,-50%) scale(1);
+    animation: pop 0.4s ease;
+}
+
+@keyframes pop{
+    0%{transform:translate(-50%,-50%) scale(0);}
+    70%{transform:translate(-50%,-50%) scale(1.1);}
+    100%{transform:translate(-50%,-50%) scale(1);}
+}

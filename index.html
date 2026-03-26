@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blood Donation Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="toggle" onclick="toggleMode()">🌙 Dark</div>
+
+<div class="form-box">
+
+<h2>🩸 Blood Donation</h2>
+
+<form onsubmit="return validateForm()">
+
+<!-- Floating Inputs -->
+<div class="input-group">
+    <input type="text" id="name" required>
+    <label for="name">Full Name</label>
+</div>
+
+<div class="input-group">
+    <input type="number" id="age" required>
+    <label for="age">Age</label>
+</div>
+
+<div class="input-group">
+    <input type="tel" id="phone" required>
+    <label for="phone">Phone</label>
+</div>
+
+<div class="input-group">
+    <input type="email" id="email" required>
+    <label for="email">Email</label>
+</div>
+
+<div class="input-group">
+    <input type="text" id="city" required>
+    <label for="city">City</label>
+</div>
+
+<!-- Select -->
+<select id="blood" required>
+<option value="">Select Blood Group</option>
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>O+</option>
+<option>O-</option>
+<option>AB+</option>
+<option>AB-</option>
+</select>
+
+<button type="submit">Register</button>
+
+</form>
+
+</div>
+
+<!-- Popup -->
+<div id="popup" class="popup">
+<h3>✅ Registration Successful!</h3>
+<p>Thank you for donating blood ❤️</p>
+<button onclick="closePopup()">OK</button>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
