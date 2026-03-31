@@ -1,22 +1,28 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Donor List</title>
+<title>BloodCare - Donors</title>
 <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="bg-img">
+
+<div class="overlay"></div>
 
 <nav>
 <h2>🩸 BloodCare</h2>
+<div>
 <a href="index.html">Donate</a>
+<a href="donors.html">Donors</a>
+<a href="#" onclick="logout()">Logout</a>
+</div>
 </nav>
 
 <div class="container">
 
 <h2>Donor List</h2>
 
-<input type="text" id="search" placeholder="Search by city or blood" onkeyup="searchDonor()">
+<input type="text" id="search" placeholder="Search by city or blood..." onkeyup="searchDonor()">
 
 <table>
 <thead>

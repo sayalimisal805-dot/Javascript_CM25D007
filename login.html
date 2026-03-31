@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BloodCare - Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-img">
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<div class="profile">
+<img src="https://i.ibb.co/4pDNDk1/avatar.png">
+<h3>Sayali</h3>
+<p>Blood Donation System</p>
+</div>
+
+<h2>Login</h2>
+
+<form onsubmit="return loginUser()">
+
+<input type="text" id="username" placeholder="Username" required>
+<input type="password" id="password" placeholder="Password" required>
+
+<button type="submit">Login</button>
+
+</form>
+
+<p id="loginMsg"></p>
+
+</div>
+
+<div id="loader" class="loader"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

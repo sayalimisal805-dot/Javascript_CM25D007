@@ -1,24 +1,32 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Blood Donation</title>
+<title>BloodCare - Donate</title>
 <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="bg-img">
+
+<div class="overlay"></div>
 
 <nav>
 <h2>🩸 BloodCare</h2>
-<a href="donors.html">View Donors</a>
+<div>
+<a href="index.html">Donate</a>
+<a href="donors.html">Donors</a>
+<a href="#" onclick="logout()">Logout</a>
+</div>
 </nav>
+
+<div class="heart">❤️</div>
 
 <div class="container">
 
-<h2>Donate Blood ❤️</h2>
+<h2>Become a Donor</h2>
 
 <form onsubmit="return addDonor()">
 
-<input type="text" id="name" placeholder="Name" required>
+<input type="text" id="name" placeholder="Full Name" required>
 <input type="number" id="age" placeholder="Age" required>
 <input type="text" id="city" placeholder="City" required>
 

@@ -1,57 +1,140 @@
-body{
-    font-family:sans-serif;
+*{
     margin:0;
-    background:#f4f4f4;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+/* Background */
+.bg-img{
+    background:url("https://ssbhealthcare.com/wp-content/uploads/2023/06/close-up-patient-with-tubes-her-arm-squeezing-ball-her-hand-while-donating-blood_1200x800.jpg") no-repeat center/cover;
+    height:100vh;
+}
+
+/* Overlay */
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    top:0;
+    left:0;
+    z-index:0;
 }
 
 /* Navbar */
 nav{
-    background:red;
-    color:white;
     display:flex;
     justify-content:space-between;
-    padding:15px;
+    padding:15px 40px;
+    color:white;
+    background:rgba(0,0,0,0.5);
+    position:relative;
+    z-index:1;
 }
 
 nav a{
     color:white;
+    margin-left:15px;
     text-decoration:none;
+}
+
+nav a:hover{
+    color:#ff4d4d;
 }
 
 /* Container */
 .container{
-    background:white;
+    width:340px;
+    margin:80px auto;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
     padding:20px;
-    margin:30px auto;
-    width:400px;
-    border-radius:10px;
+    border-radius:15px;
+    color:white;
+    text-align:center;
+    position:relative;
+    z-index:1;
+}
+
+/* Profile */
+.profile img{
+    width:70px;
+    border-radius:50%;
+    border:3px solid red;
 }
 
 /* Inputs */
 input, select{
     width:100%;
-    padding:10px;
-    margin:10px 0;
+    padding:8px;
+    margin:8px 0;
+    border:none;
+    border-radius:6px;
 }
 
 /* Button */
 button{
     width:100%;
     padding:10px;
-    background:red;
+    background:linear-gradient(45deg,#ff1a1a,#ff4d4d);
     color:white;
     border:none;
+    border-radius:6px;
+}
+
+button:hover{
+    transform:scale(1.05);
 }
 
 /* Table */
 table{
     width:100%;
+    margin-top:10px;
+    background:white;
+    color:black;
     border-collapse:collapse;
-    margin-top:15px;
+}
+
+th{
+    background:red;
+    color:white;
 }
 
 th, td{
-    border:1px solid #ccc;
     padding:8px;
-    text-align:center;
+    border:1px solid #ccc;
+}
+
+/* Heart */
+.heart{
+    position:fixed;
+    top:20px;
+    left:20px;
+    font-size:25px;
+    animation:beat 1s infinite;
+    z-index:1;
+}
+
+@keyframes beat{
+    50%{transform:scale(1.3);}
+}
+
+/* Loader */
+.loader{
+    position:fixed;
+    top:50%;
+    left:50%;
+    width:40px;
+    height:40px;
+    border:5px solid white;
+    border-top:5px solid red;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    display:none;
+    z-index:2;
+}
+
+@keyframes spin{
+    100%{transform:rotate(360deg);}
 }
