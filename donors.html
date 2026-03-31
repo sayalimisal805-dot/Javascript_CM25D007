@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Donor List</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+<h2>🩸 BloodCare</h2>
+<a href="index.html">Donate</a>
+</nav>
+
+<div class="container">
+
+<h2>Donor List</h2>
+
+<input type="text" id="search" placeholder="Search by city or blood" onkeyup="searchDonor()">
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>City</th>
+<th>Blood</th>
+<th>Map</th>
+</tr>
+</thead>
+
+<tbody id="donorTable"></tbody>
+
+</table>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

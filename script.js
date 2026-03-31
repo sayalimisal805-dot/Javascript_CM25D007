@@ -1,66 +1,67 @@
-// Particles
-for(let i=0;i<40;i++){
-    let p=document.createElement("div");
-    p.className="particle";
-    p.style.left=Math.random()*100+"%";
-    p.style.animationDuration=(5+Math.random()*5)+"s";
-    document.body.appendChild(p);
+// ADD DONOR
+function addDonor(){
+
+let name = document.getElementById("name").value;
+let age = document.getElementById("age").value;
+let city = document.getElementById("city").value;
+let blood = document.getElementById("blood").value;
+
+if(age < 18 || age > 60){
+    document.getElementById("msg").innerHTML="❌ Not eligible";
+    return false;
 }
 
-// Validation
-function validateForm(){
+let donors = JSON.parse(localStorage.getItem("donors")) || [];
 
-let name=document.getElementById("name").value.trim();
-let age=document.getElementById("age").value;
-let phone=document.getElementById("phone").value;
-let email=document.getElementById("email").value;
-let blood=document.getElementById("blood").value;
+donors.push({name, age, city, blood});
 
-let phonePattern=/^[0-9]{10}$/;
-let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+localStorage.setItem("donors", JSON.stringify(donors));
 
-if(name===""){
-alert("Enter name"); return false;
-}
-if(age<18||age>60){
-alert("Age must be 18-60"); return false;
-}
-if(!phonePattern.test(phone)){
-alert("Invalid phone"); return false;
-}
-if(!emailPattern.test(email)){
-alert("Invalid email"); return false;
-}
-if(blood===""){
-alert("Select blood group"); return false;
-}
+document.getElementById("msg").innerHTML="✅ Registered Successfully";
 
-// Save Data
-let userData = {
-    name:name,
-    age:age,
-    phone:phone,
-    email:email,
-    blood:blood
-};
-
-localStorage.setItem("donor", JSON.stringify(userData));
-
-// Show popup
-document.getElementById("popup").classList.add("active");
-
-// Reset form
 document.querySelector("form").reset();
 
 return false;
 }
 
-// Close popup
-function closePopup(){
-document.getElementById("popup").classList.remove("active");
+// LOAD DONORS
+function loadDonors(){
+
+let donors = JSON.parse(localStorage.getItem("donors")) || [];
+let table = document.getElementById("donorTable");
+
+if(!table) return;
+
+table.innerHTML="";
+
+donors.forEach(d => {
+
+let mapLink = `https://www.google.com/maps/search/${d.city}`;
+
+table.innerHTML += `
+<tr>
+<td>${d.name}</td>
+<td>${d.age}</td>
+<td>${d.city}</td>
+<td>${d.blood}</td>
+<td><a href="${mapLink}" target="_blank">📍</a></td>
+</tr>
+`;
+
+});
 }
 
-// Dark Mode
-function toggleMode(){
-document.body.classList.toggle("dark");
+// SEARCH
+function searchDonor(){
+
+let input = document.getElementById("search").value.toLowerCase();
+let rows = document.querySelectorAll("#donorTable tr");
+
+rows.forEach(row => {
+let text = row.innerText.toLowerCase();
+row.style.display = text.includes(input) ? "" : "none";
+});
 }
+
+// AUTO LOAD
+window.onload = loadDonors;
